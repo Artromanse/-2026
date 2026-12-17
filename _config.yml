@@ -1,0 +1,5 @@
+exclude:
+  - skills/
+  - skills-lock.json
+  - Бриф/
+  - README.md

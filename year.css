@@ -64,6 +64,13 @@
 }
 
 .space #stars { height: calc(100% + 24px); }
+.space #comet {
+  width: clamp(220px, 20vw, 420px);
+  height: auto;
+  transform-origin: 10% 50%;
+  opacity: 0;
+}
+
 .earth-poster, #earth { opacity: var(--planet-opacity, 1); }
 
 .earth-poster {

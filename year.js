@@ -1,6 +1,7 @@
 (() => {
   const space = document.querySelector(".space");
   const stars = document.querySelector("#stars");
+  const comet = document.querySelector("#comet");
   const earth = document.querySelector("#earth");
   const poster = document.querySelector(".earth-poster");
   const bar = document.querySelector(".orbit-bar");
@@ -11,7 +12,7 @@
   const stage = intro.querySelector(".stage");
   const jump = intro.querySelector(".jump");
   const theme = document.querySelector("#year-theme");
-  theme.volume = 0.64;
+  theme.volume = 0.314; // 0.448 × 0.7
   theme.muted = true;
   let soundtrackReady = false;
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -20,6 +21,8 @@
   let width, height, stops, camera;
   let render, loading = false, paused = false, visible = false;
   let frame, lastTime, elapsed = 0, dirty = true;
+  const cometPeriod = 100; // seconds per continuous pass
+  let cometStart, cometMidY;
 
   function drawStars() {
     const ctx = stars.getContext("2d");
@@ -42,6 +45,48 @@
         ctx.fillRect(x + .5, y - 3, .6, 8);
       }
     }
+  }
+
+  // Paint at 2x once. Only the small canvas moves, not the star field.
+  function paintComet() {
+    const ctx = comet.getContext("2d");
+    ctx.clearRect(0, 0, comet.width, comet.height);
+    if (reducedMotion.matches) return;
+
+    ctx.save();
+    ctx.setTransform(2, 0, 0, 2, 64, 80);
+    ctx.globalCompositeOperation = "lighter";
+    function glow(length, radius, color, angle = 0) {
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.scale(length, radius);
+      // Shift the outer circle to the right to taper the light behind the head.
+      const offset = length > radius ? .48 : 0;
+      const light = ctx.createRadialGradient(0, 0, 0, offset, 0, 1 - offset);
+      light.addColorStop(0, color);
+      light.addColorStop(1, "transparent");
+      ctx.fillStyle = light;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+    }
+    glow(278, 22, "#82baff55", .045);
+    glow(176, 5, "#a5e4ffcc");
+    glow(21, 21, "#459eff88");
+    glow(6, 6, "#bbecff");
+    glow(3, 3, "#ffffff");
+    ctx.restore();
+  }
+
+  function moveComet() {
+    if (cometStart === undefined) return;
+    const progress = ((elapsed - cometStart) % cometPeriod) / cometPeriod;
+    // Follow the marked diagonal behind the lower edge of the heading.
+    const x = mix(.95, .04, progress) * width;
+    const slope = .055;
+    const y = cometMidY + (width / 2 - x) * slope;
+    const angle = -Math.atan(slope);
+    comet.style.transform = `translate(${x}px, ${y}px) translate(-10%, -50%) rotate(${angle}rad)`;
+    comet.style.opacity = smooth(Math.min(progress, 1 - progress) / .01);
   }
 
   // Each chapter owns a camera position. The opening horizon pulls back
@@ -99,7 +144,14 @@
     const crossing = smooth((progress - .1) / .29) * smooth((.92 - progress) / .29);
     space.style.setProperty("--planet-opacity", still ? 1 : 1 - crossing * .73);
     // Cover of «Итоги года» after the cat. The next scroll mutes the bed.
-    syncTheme(t >= 0.68 && index === 0 && progress < 0.08 && !document.hidden);
+    const onCover = t >= .68 && index === 0 && progress < .08;
+    syncTheme(onCover && !document.hidden);
+    if (onCover && !bar.hidden && render && !still) {
+      cometStart ??= elapsed;
+    } else {
+      cometStart = undefined;
+      comet.style.opacity = 0;
+    }
 
     if (!render || still) {
       const fallback = still ? pose(0) : camera;
@@ -125,6 +177,7 @@
     if (changed || !lastTime || now - lastTime >= 32) {
       if (!paused && lastTime) elapsed += Math.min(80, now - lastTime) / 1000;
       lastTime = now;
+      moveComet();
       render(camera, elapsed, width, height);
       space.classList.add("live");
     }
@@ -151,6 +204,9 @@
     width = space.clientWidth;
     height = space.clientHeight;
     stops = chapters.map(section => section.getBoundingClientRect().top + scrollY);
+    // Measure relative to the copy so its scroll transform cancels out.
+    const heading = title.querySelector("h2").getBoundingClientRect();
+    cometMidY = title.offsetTop + heading.bottom - title.getBoundingClientRect().top - heading.height * .08;
     drawStars();
     invalidate();
   }
@@ -188,11 +244,14 @@
   window.addEventListener("resize", measure);
   document.addEventListener("visibilitychange", invalidate);
   reducedMotion.addEventListener("change", () => {
+    paintComet();
     measure();
     loadEarth();
   });
   const observer = new ResizeObserver(measure);
   chapters.forEach(section => observer.observe(section));
+  observer.observe(title);
+  paintComet();
   measure();
   loadEarth();
 })();
