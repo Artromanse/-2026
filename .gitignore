@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+*.pem
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# локальные копии скилов, кэш и вложенный Next-репозиторий
+backend/
+referens
+next-app/

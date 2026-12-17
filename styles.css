@@ -1,0 +1,175 @@
+:root {
+  --blue: #1b3191;
+  --cream: #fff4c9;
+  --pad: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--blue);
+}
+
+body {
+  color: var(--cream);
+  font-family: Manrope, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Кот и лапа — как CatVideoFrame / CatVideo в оригинале (брейкпоинт 1600px) */
+.cat-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 36vh;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cat-layer {
+  position: absolute;
+  width: 100%;
+  overflow: visible;
+}
+
+.cat-video {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: auto;
+  aspect-ratio: 2400 / 482;
+}
+
+/* >= 1600px: видео 2600px по центру, голова кота слева от центра экрана */
+@media (min-width: 1600px) {
+  .cat-layer {
+    top: 0.069%;
+    left: 0;
+    height: 100%;
+  }
+
+  .cat-video {
+    width: 2600px;
+  }
+
+  .paw-outer {
+    height: 435px;
+    bottom: -246px;
+    left: -728px;
+    right: -272px;
+    width: auto;
+  }
+}
+
+/* 810–1599px: сдвиг слоя влево (34.6%), видео 1982px */
+@media (max-width: 1599.98px) {
+  .cat-layer {
+    height: 104%;
+    top: -4.627%;
+    left: 34.5679%;
+  }
+
+  .cat-video {
+    width: 1982px;
+  }
+
+  .paw-outer {
+    height: 330px;
+    bottom: -177px;
+    left: -467px;
+    right: -103px;
+    width: auto;
+  }
+}
+
+.paw-outer {
+  position: absolute;
+  z-index: 3;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.paw-inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 23%;
+  transform: rotate(18deg);
+  will-change: transform;
+}
+
+.paw-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  user-select: none;
+}
+
+/* Струны: 6 линий от 52% до 36% высоты экрана; верхняя (ближе к коту) не звучит */
+.strings {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.string {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--cream);
+  opacity: 0.9;
+  box-shadow: 0 0 2px var(--cream);
+  transform: translateY(-50%);
+  will-change: transform;
+}
+
+/* 2026: сдвиг на пустые поля SVG, чтобы ноль сел в угол */
+.year-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: block;
+  height: 24vh;
+  width: auto;
+  transform: translateY(-1.5%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.wordmark-slot {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  margin-bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+

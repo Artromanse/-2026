@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waving — Итоги года · Дизайн DNS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="year.css">
+</head>
+<body id="top">
+  <div class="space" aria-hidden="true">
+    <canvas id="stars"></canvas>
+    <div class="earth-poster"></div>
+    <canvas id="earth"></canvas>
+  </div>
+  <header class="page">
+    <div class="stage" aria-hidden="true">
+      <div class="strings" id="strings">
+        <div class="string" style="top: 52%"></div>
+        <div class="string" style="top: 48.8%"></div>
+        <div class="string" style="top: 45.6%"></div>
+        <div class="string" style="top: 42.4%"></div>
+        <div class="string" style="top: 39.2%"></div>
+        <div class="string" style="top: 36%"></div>
+      </div>
+      <div class="cat-scene">
+        <div class="cat-layer">
+          <video class="cat-video" autoplay muted loop playsinline src="assets/cat-cut.webm"></video>
+          <div class="paw-outer">
+            <div class="paw-inner" id="paw">
+              <img src="assets/paw.png" alt="" draggable="false">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <img class="year-mark" src="assets/year-2026.svg?v=3" alt="2026" width="243" height="494" draggable="false">
+
+    <div class="wordmark-slot">
+      <a class="jump" href="#year">Итоги года <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <div class="orbit-bar" hidden>
+    <a href="#top" class="signature">DNS <span>Дизайн</span></a>
+    <nav aria-label="Главы итогов года">
+      <a href="#year" aria-label="Итоги года"></a>
+      <a href="#system" aria-label="Дизайн-система"></a>
+      <a href="#catalog" aria-label="Каталог и карточка товара"></a>
+      <a href="#basket" aria-label="Корзина и оплата"></a>
+      <a href="#orders" aria-label="Заказы и доставка"></a>
+      <a href="#trade" aria-label="Портал ВЭД"></a>
+      <a href="#tools" aria-label="Внутренние инструменты"></a>
+    </nav>
+    <button type="button" class="motion" aria-label="Остановить вращение Земли" hidden></button>
+  </div>
+
+  <main class="year">
+    <section class="chapter cover" id="year">
+      <div class="copy">
+        <p class="eyebrow">Дизайн DNS <span></span> 2026</p>
+        <h2>Итоги года</h2>
+        <p>18 направлений работы в шести главах</p>
+      </div>
+    </section>
+    <section class="chapter" id="system">
+      <div class="copy">
+        <p class="eyebrow">01 <span></span> Компоненты и токены</p>
+        <h2>Дизайн-<br>система</h2>
+        <p>Как исчезает уведомление? Где появляется счётчик символов? Что видно в тёмной теме? В этом году мы разбирали эти детали в компонентах и описывали их поведение в гайдах.</p>
+      </div>
+    </section>
+    <section class="chapter" id="catalog">
+      <div class="copy">
+        <p class="eyebrow">02 <span></span> Каталог и карточка товара</p>
+        <h2>Выбор<br>товара</h2>
+        <p>В макетах карточки проработали историю цен, сравнение с аналогами и подбор аксессуаров. Проверили, как в одной строке уживаются шестизначная цена и зачёркнутая старая.</p>
+      </div>
+    </section>
+    <section class="chapter" id="basket">
+      <div class="copy">
+        <p class="eyebrow">03 <span></span> Оформление покупки</p>
+        <h2>Корзина<br>и оплата</h2>
+        <p>Для предзаказа согласовали место под ценой, а для дополнительных услуг — раскрывающийся список в итоговом блоке. Для Казахстана подготовили макеты оформления рассрочки через кредитного брокера.</p>
+      </div>
+    </section>
+    <section class="chapter" id="orders">
+      <div class="copy">
+        <p class="eyebrow">04 <span></span> Личный кабинет</p>
+        <h2>Где мой<br>заказ?</h2>
+        <p>От письма со ссылкой на отслеживание до QR-кода в пункте выдачи. В макетах показали, как узнать о задержке, проверить срок резерва и обратиться в поддержку.</p>
+      </div>
+    </section>
+    <section class="chapter" id="trade">
+      <div class="copy">
+        <p class="eyebrow">05 <span></span> Внешняя торговля</p>
+        <h2>Портал<br>ВЭД</h2>
+        <p>Пересобрали первый экран лендинга, уточнили тексты и размеры изображений. Отдельно разобрали вход на портал и регистрацию новых пользователей.</p>
+        <a class="story-link" href="https://d-retailer.com/?utm_source=dns-shop" target="_blank" rel="noopener">Открыть лендинг <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="chapter" id="tools">
+      <div class="copy">
+        <p class="eyebrow">06 <span></span> Внутренние инструменты</p>
+        <h2>Внутри<br>команды</h2>
+        <p>В SDMS работали над тегами на канбан-доске и ответами на комментарии. Для CMDB проработали два способа просмотра объектов — списком и на графе связей.</p>
+        <a class="story-link" href="#top">К началу <span aria-hidden="true">↑</span></a>
+      </div>
+      <footer>Карты Земли и кадр на их основе: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+    </section>
+  </main>
+  <audio id="year-theme" src="assets/year-theme.mp3" loop preload="auto"></audio>
+  <script src="main.js"></script>
+  <script src="earth.js"></script>
+  <script src="year.js"></script>
+</body>
+</html>
